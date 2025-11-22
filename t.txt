@@ -1,1 +1,28 @@
-nnothing
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    vector<int> arr={10,100,93,32,35,65,80,90,94,6};
+    int s=arr.size();
+    vector<int> ans(s,-1);
+    for(int i=0;i<s-1;i++){
+        vector<int> temp=arr;
+        sort(temp.begin()+i+1,temp.end());
+        int cur=arr[i];
+        int isavil=-1;
+        for(int j=i+1;j<s;j++){
+            if(cur<temp[j]){
+                isavil=temp[j];
+                break;
+            }
+        }
+        for(int a:temp){
+            cout<<a<<" ";
+        }
+        cout<<" :"<<isavil<<endl;
+        ans[i]=isavil;
+    }
+    for(int a:ans){
+        cout<<a<<" ";
+    }
+}
